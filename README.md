@@ -1,476 +1,134 @@
 <div align="center">
 
-# 🕌 Tarikh-ul-Islam
+<img src="public/favicon.png" width="88" height="88" alt="" />
 
-### Explore the History of Islam — From the Earliest Prophets to the Modern Era
+# Tarikh-ul-Islam
 
-[![Visit Live Website](https://img.shields.io/badge/🌐%20Visit%20Live%20Website-Open%20Now-166534?style=for-the-badge)](https://junaidahmadsiddiqui-tarikh-islam.junaidahmadsiddiqui.workers.dev/)
-[![Source Code](https://img.shields.io/badge/GitHub-Source%20Code-24292f?style=for-the-badge&logo=github)](https://github.com/junaidahmadsiddiqui/tarikh-islam)
+**Explore Islamic history through the people, places, and events that shaped it.**
+
+[Visit the website](https://junaidahmadsiddiqui-tarikh-islam.junaidahmadsiddiqui.workers.dev/) · [Explore the timeline](https://junaidahmadsiddiqui-tarikh-islam.junaidahmadsiddiqui.workers.dev/timeline) · [Run locally](#run-locally) · [Contribute](#contribute)
 
 </div>
 
-**Tarikh-ul-Islam** is an interactive, source-referenced platform for exploring Islamic history from the earliest prophets and the first generations of humanity through the life of Prophet Muhammad ﷺ, the Khulafa, Islamic civilizations, scholars, scientists, empires, and the modern era.
+Tarikh-ul-Islam is a free educational project for readers who want to follow Islamic history across centuries and regions. The collection includes the Seerah of Prophet Muhammad ﷺ, the Rightly Guided Caliphs, Muslim civilizations, and the history of scholarship. Our long-term aim is to trace that history from the earliest prophets to the modern era, with references readers can check for themselves.
 
-The project is built around the idea that Islamic history should not be viewed simply as a story of the last 1,400 years. It encompasses the history of faith, revelation, prophets, humanity, Muslim communities, civilizations, scholarship, and historical events across the ages.
+## Where to begin
 
-> **From the earliest prophets to the modern world — explore, learn, and discover Islamic history.**
+| If you're curious about…                                      | Start here                                                                                                          |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| How the Muslim community took shape in Madinah                | [The Hijrah to Madinah](https://junaidahmadsiddiqui-tarikh-islam.junaidahmadsiddiqui.workers.dev/hijrah)            |
+| Who led the community after Prophet Muhammad ﷺ                | [The Khulafa Rashidin](https://junaidahmadsiddiqui-tarikh-islam.junaidahmadsiddiqui.workers.dev/khulafa)            |
+| How medicine and philosophy intersected in one scholar’s life | [Ibn Sina (Avicenna)](https://junaidahmadsiddiqui-tarikh-islam.junaidahmadsiddiqui.workers.dev/scientists/ibn-sina) |
 
----
+## What’s in this repository
 
-## 🌐 Live Demo
+The public site and the latest code on `main` can be at different stages of release. You can try all of the following locally.
 
-| | Link |
-|---|---|
-| **Live website** | https://junaidahmadsiddiqui-tarikh-islam.junaidahmadsiddiqui.workers.dev/ |
-| **Source code** | https://github.com/junaidahmadsiddiqui/tarikh-islam |
+- **Browse** the timeline, Seerah, Palestine, empires, countries, and profiles of scholars, scientists, and historical figures.
+- **Search** topic headings, article text, and profiles. Try `Ibn Sina`, `Al-Andalus`, or `Uthman ibn Affan`. Copy the results URL to share a search.
+- **Read** in light or dark mode. Sound effects and vibration are off by default. Use the sliders icon in the header to enable either on supported devices.
+- **Publish** through a single-editor dashboard. Write drafts, add a cover and references, preview the reader’s view, and publish to the Library.
 
-The website is hosted on **Cloudflare Workers**.
+### How search works
 
-## 📸 Preview
+Search looks for every word in the query, in any order. It ignores capitalization and handles punctuation and many diacritics. For example, `Al Andalus` matches `Al-Andalus`, and `Uthmān` matches `Uthman`.
 
-<!--
-Add screenshots to docs/screenshots/ and uncomment this table.
-Use full-width (about 1280px) screenshots for a sharp result.
+Spelling variants still matter. To find the section on the third caliph, use `Uthman ibn Affan`. Linking `Usman`, `Uthman`, and `عثمان` to the same person is on the roadmap. Names shared by several people will also need context, such as a family name, place, or era.
 
-| Home | Library |
-|---|---|
-| ![Home](docs/screenshots/home.png) | ![Library](docs/screenshots/library.png) |
--->
+## Run locally
 
-Screenshots will be added soon. In the meantime, open the [live website](https://junaidahmadsiddiqui-tarikh-islam.junaidahmadsiddiqui.workers.dev/).
+Use [Node.js 24](https://nodejs.org/), npm, and [Git](https://git-scm.com/). The local editor uses SQLite built into Node.js.
 
----
-
-## 🌟 Vision
-
-Tarikh-ul-Islam aims to make Islamic history **accessible, interactive, visually engaging, and carefully referenced**.
-
-Instead of presenting history only as long articles, the platform is being designed around interconnected experiences:
-
-- 📜 Interactive timelines
-- 👤 Prophets and historical figures
-- 👑 Khulafa and Muslim rulers
-- 🏛️ Islamic civilizations and empires
-- 🗺️ Historical maps
-- ⚔️ Battles and major events
-- 🌍 Countries and regions
-- 🧪 Muslim scientists and scholars
-- 📚 Historical sources and library
-- 🎥 Educational documentaries
-- 🧠 Interactive quizzes
-- 🤖 AI-assisted historical exploration
-- 📖 Reading progress and bookmarks
-- 📅 Daily Islamic History
-
----
-
-## 🕊️ The Scope of Islamic History
-
-Tarikh-ul-Islam is intended to explore Islamic history across a much broader period than the commonly referenced 1,400+ years of Muslim civilization.
-
-The platform will progressively explore topics connected with:
-
-### 🌌 Creation and the Beginning
-
-Where supported by reliable Islamic sources, the project may explore:
-
-- Allah's creation
-- Creation of the heavens and earth
-- Angels
-- Adam عليه السلام
-- The beginning of humanity
-- Early generations
-
-These subjects will be presented according to the Qur'an and reliable Islamic sources, while clearly distinguishing established evidence from reports whose authenticity or interpretation is disputed.
-
-### 👤 The Prophets
-
-The platform will explore the lives and stories of the Prophets and Messengers mentioned in Islamic sources.
-
-Examples include:
-
-- Adam عليه السلام
-- Nuh عليه السلام
-- Ibrahim عليه السلام
-- Ismail عليه السلام
-- Ishaq عليه السلام
-- Ya'qub عليه السلام
-- Yusuf عليه السلام
-- Musa عليه السلام
-- Dawud عليه السلام
-- Sulayman عليه السلام
-- Zakariyya عليه السلام
-- Yahya عليه السلام
-- Isa عليه السلام
-- Muhammad ﷺ
-
-### ⭐ Prophet Muhammad ﷺ
-
-The Seerah is one of the central periods of the platform.
-
-Topics include:
-
-- Birth
-- Early life
-- First Revelation
-- Early Muslims
-- Public Dawah
-- Migration
-- Hijrah
-- Madinah
-- Major battles
-- Treaties
-- Conquest of Makkah
-- Farewell Pilgrimage
-- Farewell Sermon
-- His passing ﷺ
-
-### 🕌 After the Prophet Muhammad ﷺ
-
-The platform will continue through major periods of Muslim history, including:
-
-- Khulafa al Rashidin
-- Umayyads
-- Abbasids
-- Islamic Golden Age
-- Regional Muslim dynasties
-- Al-Andalus
-- Mamluks
-- Ottomans
-- Mughals
-- Other Muslim civilizations
-- Modern Islamic history
-
----
-
-## 📚 Historical Sources & Accuracy
-
-Tarikh-ul-Islam aims to present historical information responsibly and transparently.
-
-Where appropriate, information may be identified according to its source or level of evidence, including:
-
-- **Qur'an**
-- **Authentic Hadith**
-- **Classical historical reports**
-- **Primary historical sources**
-- **Secondary scholarship**
-- **Scholarly interpretations**
-- **Disputed or weak narrations**
-
-The goal is not simply to collect popular historical stories, but to help users understand **where information comes from and how reliable or disputed it may be**.
-
-When historical or scholarly disagreements exist, the project aims to acknowledge them rather than presenting one interpretation as unquestionable fact.
-
----
-
-## ✨ Current Features
-
-The website is currently under active development. Some sections below are available as pages, while others (marked 🚧) are interface designs that are still being connected to real data and logic.
-
-### 📜 Timeline
-Explore major events chronologically across Islamic history.
-
-### 👑 Khulafa
-Explore the history of the Rightly Guided Caliphs and the major events of their periods.
-
-### 🏛️ Empires
-Explore Muslim civilizations and empires, with the Ottoman Empire currently available and additional civilizations planned.
-
-### 🇵🇸 Palestine
-Explore the history of Palestine, Al-Quds, Masjid Al-Aqsa, the Crusades, Salahuddin al-Ayyubi, the Ottoman period, and modern historical developments.
-
-### 🧪 Scientists
-Discover Muslim scientists, physicians, mathematicians, astronomers, geographers, and other contributors to knowledge.
-
-### 🌍 Countries
-Explore Islamic history by country and region.
-
-### 📚 Library
-A curated area for historical sources, classical works, and modern scholarship.
-
-### 🎥 Videos
-A dedicated area for educational documentaries and visual historical content.
-
-### 🌓 Light and Dark Theme
-Switch between light and dark appearance.
-
-### 🔎 Search
-Search published articles and profiles by name, place, or event. Share results by copying the search URL.
-
-### 🚧 Quiz and Language Switcher
-Interactive quizzes and additional translations are planned.
-
-### 🤖 AI Assistant (planned)
-A planned history-focused assistant designed to help users explore questions about Islamic history using referenced historical material.
-
----
-
-## 🚀 Planned Features
-
-The project will gradually introduce:
-
-- 🗺️ Interactive historical maps
-- 🌍 3D historical globe
-- ⚔️ Interactive battle maps
-- 🌳 Historical family trees
-- 📖 Scroll-driven storytelling
-- 🎧 Audio narration
-- 🔖 Bookmarks
-- 📝 Personal notes
-- 📊 Reading progress
-- 📅 Daily Islamic History
-- 🏆 XP, badges, streaks, and achievements
-- 🔎 Advanced search
-- 🌐 Multilingual support
-- 📱 Future mobile application
-
----
-
-## 🗺️ Interactive History
-
-One of the long-term goals is to connect people, places, events, and civilizations.
-
-For example:
-
-```
-Battle of Badr
-      │
-      ├── Prophet Muhammad ﷺ
-      ├── Makkah
-      ├── Madinah
-      ├── Ramadan
-      ├── Quraysh
-      ├── Companions
-      ├── Battle Map
-      ├── Timeline
-      └── Historical Sources
-```
-
-Users will eventually be able to move naturally between related people, places, events, sources, and historical periods.
-
----
-
-## 🔎 Search
-
-A future advanced search system will allow users to discover historical information across the platform.
-
-Possible categories include:
-
-- People
-- Prophets
-- Scholars
-- Scientists
-- Battles
-- Countries
-- Empires
-- Events
-- Videos
-- Sources
-
----
-
-## 🛠️ Technology
-
-| Layer | Technology |
-|---|---|
-| Framework | [TanStack Start](https://tanstack.com/start) and [TanStack Router](https://tanstack.com/router) |
-| UI | React 19, TypeScript |
-| Build tool | Vite |
-| Styling | Tailwind CSS 4, Radix UI primitives (shadcn/ui style components) |
-| Data fetching | TanStack Query |
-| Forms and validation | React Hook Form, Zod |
-| Animation | Framer Motion |
-| Icons | Lucide |
-| Hosting | Cloudflare Workers |
-| Version control | Git and GitHub |
-
-The article dashboard uses TanStack Start, local SQLite and a Cloudflare D1 binding. The original topic and profile pages still use the bundled TypeScript content. FastAPI and PostgreSQL remain options for future services.
-
-Additional technologies may be introduced as interactive maps, animations, AI features, and other systems are developed.
-
----
-
-## 🤖 AI-Assisted Development
-
-AI tools may be used during development for:
-
-- Exploring implementation approaches
-- UI/UX ideas
-- Debugging
-- Problem solving
-- Code assistance
-- Generating development ideas
-- Improving accessibility and user experience
-
-AI assistance is a development tool and does not replace historical source verification or scholarly research.
-
----
-
-## 🎨 Design Philosophy
-
-Tarikh-ul-Islam aims to combine:
-
-- Islamic visual identity
-- Modern UI/UX
-- Historical storytelling
-- Interactive experiences
-- Clean typography
-- Responsive design
-- Accessibility
-- Fast performance
-- Source transparency
-
-The goal is to create a **modern digital museum and educational platform for Islamic history**.
-
----
-
-## 🌍 Global Accessibility
-
-The long-term vision includes support for multiple languages, potentially including:
-
-- English
-- العربية
-- اردو
-- हिन्दी
-- Türkçe
-- Bahasa Indonesia
-
-The objective is to make Islamic history accessible to learners around the world.
-
----
-
-## ▶️ Run Locally
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) 24 LTS for the local SQLite editor and preview
-- npm (comes with Node.js)
-- [Git](https://git-scm.com/)
-
-### Setup
-
-```bash
-# 1. Clone the repository
+```sh
 git clone https://github.com/junaidahmadsiddiqui/tarikh-islam.git
 cd tarikh-islam
-
-# 2. Install dependencies
-npm install
-
-# 3. Start the development server
+npm ci
 npm run dev
 ```
 
-Then open the local URL printed in your terminal.
+Open the local address printed by Vite. Search for `Hijrah` and open **The Hijrah to Madinah** to check your setup.
 
-### Available scripts
+### Publish your first article
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Creates a production build |
-| `npm run build:dev` | Creates a build in development mode |
-| `npm run preview` | Serves the production build locally in Node after `npm run build` |
-| `npm run lint` | Runs ESLint |
-| `npm run typecheck` | Checks TypeScript |
-| `npm run test:smoke` | Checks pages, internal links, search, and 404s against a fresh production build |
-| `npm run format` | Formats the code with Prettier |
+1. Open `/dashboard` at the same local address. On first use, create a password of at least 12 characters and store it in a password manager.
+2. Choose **New article**, enter a title, and select **Save draft**.
+3. Add a summary, article text, and sources, one reference per line. Use **Historical context** to explain differing accounts. If you upload a cover, add an image description.
+4. Select **Preview** and check the wording and citations. Choose **Publish** when ready.
+5. Open `/library` or search for the title. The reader page has its own URL under `/articles/`.
 
-> The repository also contains a `bun.lock` file. npm is the documented way to run the project.
+After publication, **Save draft** keeps edits private while readers see the last published version. **Publish changes** updates that version. **Unpublish** removes it from public view and keeps the draft.
 
-### Article dashboard
+> [!IMPORTANT]
+> Local development and preview share `~/.tarikh-islam/editor.sqlite`. Back up this file to keep your work. To use another location, set `TARIKH_DATA_DIR` to a private directory outside the repository. Local articles and passwords stay on your computer.
 
-Open `/dashboard` on the loopback address printed by `npm run dev`. On first use, create the local editor password. Keep it in a password manager. The local development server and `npm run preview` share the SQLite file at `~/.tarikh-islam/editor.sqlite` by default. Set `TARIKH_DATA_DIR` to a private directory outside the served project to use another location.
+### Check your changes
 
-Choose **New article** to write an article and optionally upload a cover. Save a draft at any time after entering the title. Publication requires a summary, body, source references and an image description if a cover is attached. Review the sources and use **Preview** before publishing. The public page appears under `/articles/`, in the Library and in search. **Save draft** keeps changes private until **Publish changes**. **Unpublish** takes the public version offline and keeps the draft.
-
-Local publications stay on this computer. For Cloudflare, apply `migrations/0001_editor.sql` to a D1 database, bind it to the Worker as `ARTICLES` and set an independent random `EDITOR_KEY` Worker secret of 32–256 characters. Use the secret as the single editor password over HTTPS. Keep it out of client environment variables. The editor is disabled when its production configuration is missing. Local credentials and articles are separate from D1.
-
-### Project structure
-
-```
-.
-├── public/             # Static assets
-├── src/                # Application source (routes, components, content)
-├── components.json     # UI component configuration
-├── vite.config.ts      # Vite configuration
-├── tsconfig.json
-├── package.json
-└── AGENTS.md
+```sh
+npm run typecheck
+npm run lint
+npm run build
+npm run test:smoke
 ```
 
----
+The smoke tests run against the compiled Worker, so build first. They check internal links, missing pages, search, draft privacy, conflicting edits, and publication. The editor tests use an in-memory database.
 
-## 🚢 Deployment
+| Command             | Purpose                                                  |
+| ------------------- | -------------------------------------------------------- |
+| `npm run preview`   | Serve the production build locally after `npm run build` |
+| `npm run build:dev` | Build using Vite’s development mode                      |
+| `npm run format`    | Rewrite project files using Prettier                     |
 
-The production website runs on **Cloudflare Workers**:
+## Code guide
 
-https://junaidahmadsiddiqui-tarikh-islam.junaidahmadsiddiqui.workers.dev/
+The app uses React 19, TypeScript, TanStack Start and Router, and Tailwind CSS 4. Vite and Nitro build the app for Cloudflare Workers.
 
-<!--
-Uncomment after confirming in the Cloudflare dashboard (Workers & Pages → your Worker → Settings → Builds):
+| Task                                          | Start with                                                                                         |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Edit an existing topic or profile             | [Topics](src/content/topics.ts) and [people, places, and empires](src/content/people.ts)           |
+| Change the homepage or shared navigation      | [Site components](src/components/site/)                                                            |
+| Follow a query from the URL to the results    | [Search route](src/routes/search.tsx) and [search index](src/lib/history-search.ts)                |
+| Work on the dashboard                         | [Dashboard route](src/routes/dashboard.tsx) and [editor components](src/components/editor/)        |
+| Change article validation or publishing rules | [Article schemas](src/lib/articles.ts) and [editor API](src/lib/editor.server.ts)                  |
+| Inspect storage and public queries            | [Article store](src/lib/article-store.server.ts) and [database schema](migrations/0001_editor.sql) |
+| Check expected behavior                       | [Smoke tests](scripts/site-smoke.test.mjs)                                                         |
 
-Pushes to the `main` branch are built and deployed automatically through Cloudflare's Git integration.
--->
+The dashboard manages database articles. The original topics and profiles live in TypeScript files. Search brings both collections together.
 
----
+## Cloudflare setup
 
-## 🚧 Project Status
+The production build generates `.output/server/wrangler.json`. The public site can serve bundled content independently. To enable the dashboard on a Worker, configure the following for the target environment.
 
-**Active Development**
+| Requirement    | Configuration                                                                                                                       |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Database       | Apply [the editor migration](migrations/0001_editor.sql) to the target Cloudflare D1 database.                                      |
+| Worker binding | Bind that D1 database as `ARTICLES`. Verify the binding in the deployment configuration after building.                             |
+| Editor sign-in | Store an independent random value of 32–256 characters as the Worker secret `EDITOR_KEY`. Use it as the editor password over HTTPS. |
 
-Tarikh-ul-Islam is an ongoing project.
+Keep the secret out of Git and client-side environment variables. After deployment, check that `/dashboard` shows the sign-in form and that a private draft stays out of public search.
 
-Some pages and features are currently available, while many larger systems are being developed progressively.
+## Historical sources and editorial standards
 
-The project will continue to evolve as new historical content, sources, interactive maps, educational tools, and learning features are added.
+Citation coverage is a work in progress. The editor requires a reference before publication. Human review establishes whether a source supports the claim.
 
-## 🧭 Roadmap
+- **Make references traceable.** Give the surah and ayah for a Qur’anic passage. For hadith, include the collection and reference number, with attribution for any grading. For books, include the author, title, edition, and page where possible.
+- **Explain the evidence.** Distinguish a historical report from a later scholar’s interpretation. Where accounts differ, cite the relevant sources and explain the disagreement.
+- **Check the details.** Review names, dates, translations, and honorifics. Verify AI-assisted drafts against the cited works.
 
-- [x] Public website, navigation and branding
-- [x] Light and dark theme
-- [x] Timeline, Khulafa, Empires, Palestine and other content sections
-- [ ] Python (FastAPI) backend and PostgreSQL database
-- [x] Article dashboard with drafts, preview and publishing
-- [x] Quick search across articles and profiles
-- [ ] Advanced search filters
-- [ ] Working quizzes
-- [ ] Translated content and right-to-left layouts
-- [ ] Sources and citations on every article
-- [ ] Interactive maps
-- [ ] AI research assistant based on referenced content
+## Roadmap
 
----
+- **Research** — expand citations, review existing articles, and connect related people, places, and events.
+- **Languages** — support alternate spellings, multilingual search, translations, and right-to-left reading in Arabic and Urdu.
+- **Learning** — add interactive maps, quizzes, bookmarks, reading progress, documentaries, and a research assistant that cites its sources.
+- **Mobile** — bring the reading experience to a dedicated app.
 
-## 🤝 Contributions
+## Contribute
 
-Contributions may eventually include:
+[Open an issue](https://github.com/junaidahmadsiddiqui/tarikh-islam/issues) to report a bug, suggest a correction, or discuss a larger feature.
 
-- Historical research
-- Source verification
-- Content editing
-- Translation
-- UI/UX design
-- React/TypeScript development
-- Interactive maps
-- Accessibility improvements
-- Documentation
-- Bug fixes
+For a **historical correction**, include the page link, the exact passage, your proposed wording, and a reference a reviewer can locate. For a **bug**, include the steps to reproduce it, the expected behavior, and your device and browser.
 
-Historical contributions should include reliable references whenever possible. For larger changes, please open an issue first to discuss the idea.
+For code contributions, run the checks above and include the results in your pull request. Screenshots help reviewers assess changes to the reading experience on mobile and desktop.
 
----
+## License
 
-## 🎯 Long-Term Goal
-
-The long-term goal of Tarikh-ul-Islam is to build a **free, accessible, interactive, and source-referenced platform for exploring Islamic history**.
-
-From the earliest prophets and the first generations of humanity to Prophet Muhammad ﷺ, the Khulafa, Islamic civilizations, scholars, scientists, empires, and the modern era — the project aims to bring the vast history of Islam into one connected digital experience.
-
-> **Explore the past. Understand the history. Discover the sources.**
-
----
-
-## 📜 License
-
-License information will be added when the project's licensing model is finalized.
+The project’s license is still under consideration.
