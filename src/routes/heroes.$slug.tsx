@@ -1,27 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CategoryDetail } from "@/components/site/CategoryPage";
-import { CATEGORIES } from "@/content/people";
+import { CategoryDetail, CategoryNotFound } from "@/components/site/CategoryPage";
+import { categoryEntryHead, loadCategoryEntry } from "@/lib/category-route";
 
 export const Route = createFileRoute("/heroes/$slug")({
-  head: ({ params }) => {
-    const entry = CATEGORIES.heroes.entries.find((e) => e.slug === params.slug);
-    const title = entry ? `${entry.name} — Tarikh-ul-Islam` : "Hero — Tarikh-ul-Islam";
-    const description = entry?.summary ?? "Biography of an Islamic hero.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "profile" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-    };
-  },
+  loader: ({ params }) => loadCategoryEntry("heroes", params.slug),
+  head: ({ loaderData }) => categoryEntryHead(loaderData, "profile"),
   component: RouteComponent,
+  notFoundComponent: () => <CategoryNotFound id="heroes" />,
 });
 
 function RouteComponent() {
-  const { slug } = Route.useParams();
-  return <CategoryDetail id="heroes" slug={slug} />;
+  const entry = Route.useLoaderData();
+  return <CategoryDetail id="heroes" entry={entry} />;
 }

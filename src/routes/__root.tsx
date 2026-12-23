@@ -8,8 +8,8 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { FeedbackContext, useFeedbackController } from "@/lib/feedback";
 import appCss from "../styles.css?url";
-
 
 function NotFoundComponent() {
   return (
@@ -36,7 +36,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -74,23 +74,44 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Tarikh-ul-Islam — Explore the Legacy of Islam" },
-      { name: "description", content: "An interactive, source-referenced platform for learning Islamic history: Seerah, Khulafa Rashidin, empires, heroes, sciences, and more." },
+      {
+        name: "description",
+        content:
+          "An interactive, source-referenced platform for learning Islamic history: Seerah, Khulafa Rashidin, empires, heroes, sciences, and more.",
+      },
       { name: "author", content: "Junaid Ahmad Siddqui bin Mukeer Ahmad Siddqui" },
       { property: "og:title", content: "Tarikh-ul-Islam — Explore the Legacy of Islam" },
-      { property: "og:description", content: "An interactive, source-referenced platform for learning Islamic history: Seerah, Khulafa Rashidin, empires, heroes, sciences, and more." },
+      {
+        property: "og:description",
+        content:
+          "An interactive, source-referenced platform for learning Islamic history: Seerah, Khulafa Rashidin, empires, heroes, sciences, and more.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      
+
       { name: "twitter:title", content: "Tarikh-ul-Islam — Explore the Legacy of Islam" },
-      { name: "twitter:description", content: "An interactive, source-referenced platform for learning Islamic history: Seerah, Khulafa Rashidin, empires, heroes, sciences, and more." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2a2a0672-db2b-460b-9a50-412c491e948d/id-preview-9b44a77f--7d4e9538-679f-4671-ba79-2b986b5502da.lovable.app-1784869050146.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2a2a0672-db2b-460b-9a50-412c491e948d/id-preview-9b44a77f--7d4e9538-679f-4671-ba79-2b986b5502da.lovable.app-1784869050146.png" },
+      {
+        name: "twitter:description",
+        content:
+          "An interactive, source-referenced platform for learning Islamic history: Seerah, Khulafa Rashidin, empires, heroes, sciences, and more.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2a2a0672-db2b-460b-9a50-412c491e948d/id-preview-9b44a77f--7d4e9538-679f-4671-ba79-2b986b5502da.lovable.app-1784869050146.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2a2a0672-db2b-460b-9a50-412c491e948d/id-preview-9b44a77f--7d4e9538-679f-4671-ba79-2b986b5502da.lovable.app-1784869050146.png",
+      },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", href: "/favicon.ico" },
     ],
   }),
   shellComponent: RootShell,
@@ -115,11 +136,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const feedback = useFeedbackController();
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <FeedbackContext.Provider value={feedback}>
+        <Outlet />
+      </FeedbackContext.Provider>
     </QueryClientProvider>
   );
 }

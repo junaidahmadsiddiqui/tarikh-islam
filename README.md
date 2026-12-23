@@ -194,8 +194,11 @@ A dedicated area for educational documentaries and visual historical content.
 ### 🌓 Light and Dark Theme
 Switch between light and dark appearance.
 
-### 🚧 Search, Quiz and Language Switcher
-The search bar, quiz section and language menu are present in the interface, but are still being connected to real content and translations. See the [Roadmap](#-roadmap).
+### 🔎 Search
+Search published articles and profiles by name, place, or event. Share results by copying the search URL.
+
+### 🚧 Quiz and Language Switcher
+Interactive quizzes and additional translations are planned.
 
 ### 🤖 AI Assistant (planned)
 A planned history-focused assistant designed to help users explore questions about Islamic history using referenced historical material.
@@ -281,7 +284,7 @@ Possible categories include:
 | Hosting | Cloudflare Workers |
 | Version control | Git and GitHub |
 
-**Planned backend:** Python (FastAPI), PostgreSQL, SQLAlchemy, Alembic, Pydantic and pytest, for a database-driven content system, admin dashboard, search and quizzes. The existing frontend will stay in place, and data will be moved to the API step by step.
+The article dashboard uses TanStack Start, local SQLite and a Cloudflare D1 binding. The original topic and profile pages still use the bundled TypeScript content. FastAPI and PostgreSQL remain options for future services.
 
 Additional technologies may be introduced as interactive maps, animations, AI features, and other systems are developed.
 
@@ -340,7 +343,7 @@ The objective is to make Islamic history accessible to learners around the world
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (current LTS version recommended)
+- [Node.js](https://nodejs.org/) 24 LTS for the local SQLite editor and preview
 - npm (comes with Node.js)
 - [Git](https://git-scm.com/)
 
@@ -367,11 +370,21 @@ Then open the local URL printed in your terminal.
 | `npm run dev` | Starts the development server |
 | `npm run build` | Creates a production build |
 | `npm run build:dev` | Creates a build in development mode |
-| `npm run preview` | Previews the production build locally |
+| `npm run preview` | Serves the production build locally in Node after `npm run build` |
 | `npm run lint` | Runs ESLint |
+| `npm run typecheck` | Checks TypeScript |
+| `npm run test:smoke` | Checks pages, internal links, search, and 404s against a fresh production build |
 | `npm run format` | Formats the code with Prettier |
 
 > The repository also contains a `bun.lock` file. npm is the documented way to run the project.
+
+### Article dashboard
+
+Open `/dashboard` on the loopback address printed by `npm run dev`. On first use, create the local editor password. Keep it in a password manager. The local development server and `npm run preview` share the SQLite file at `~/.tarikh-islam/editor.sqlite` by default. Set `TARIKH_DATA_DIR` to a private directory outside the served project to use another location.
+
+Choose **New article** to write an article and optionally upload a cover. Save a draft at any time after entering the title. Publication requires a summary, body, source references and an image description if a cover is attached. Review the sources and use **Preview** before publishing. The public page appears under `/articles/`, in the Library and in search. **Save draft** keeps changes private until **Publish changes**. **Unpublish** takes the public version offline and keeps the draft.
+
+Local publications stay on this computer. For Cloudflare, apply `migrations/0001_editor.sql` to a D1 database, bind it to the Worker as `ARTICLES` and set an independent random `EDITOR_KEY` Worker secret of 32–256 characters. Use the secret as the single editor password over HTTPS. Keep it out of client environment variables. The editor is disabled when its production configuration is missing. Local credentials and articles are separate from D1.
 
 ### Project structure
 
@@ -418,8 +431,9 @@ The project will continue to evolve as new historical content, sources, interact
 - [x] Light and dark theme
 - [x] Timeline, Khulafa, Empires, Palestine and other content sections
 - [ ] Python (FastAPI) backend and PostgreSQL database
-- [ ] Admin dashboard with content management
-- [ ] Working quick search and advanced search
+- [x] Article dashboard with drafts, preview and publishing
+- [x] Quick search across articles and profiles
+- [ ] Advanced search filters
 - [ ] Working quizzes
 - [ ] Translated content and right-to-left layouts
 - [ ] Sources and citations on every article

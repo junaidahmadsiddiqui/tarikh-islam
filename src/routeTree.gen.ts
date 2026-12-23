@@ -17,6 +17,7 @@ import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as BattlesRouteImport } from './routes/battles'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CountriesRouteImport } from './routes/countries'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EmpiresRouteImport } from './routes/empires'
 import { Route as FirstWahiRouteImport } from './routes/first-wahi'
 import { Route as GoldenAgeRouteImport } from './routes/golden-age'
@@ -37,6 +38,8 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as UmayyadRouteImport } from './routes/umayyad'
 import { Route as VideosRouteImport } from './routes/videos'
+import { Route as ApiEditorRouteImport } from './routes/api.editor'
+import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
 import { Route as CountriesIndexRouteImport } from './routes/countries.index'
 import { Route as CountriesSlugRouteImport } from './routes/countries.$slug'
 import { Route as EmpiresIndexRouteImport } from './routes/empires.index'
@@ -45,6 +48,7 @@ import { Route as HeroesIndexRouteImport } from './routes/heroes.index'
 import { Route as HeroesSlugRouteImport } from './routes/heroes.$slug'
 import { Route as ScientistsIndexRouteImport } from './routes/scientists.index'
 import { Route as ScientistsSlugRouteImport } from './routes/scientists.$slug'
+import { Route as ApiCoversSlugRouteImport } from './routes/api.covers.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -84,6 +88,11 @@ const ContactRoute = ContactRouteImport.update({
 const CountriesRoute = CountriesRouteImport.update({
   id: '/countries',
   path: '/countries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EmpiresRoute = EmpiresRouteImport.update({
@@ -186,6 +195,16 @@ const VideosRoute = VideosRouteImport.update({
   path: '/videos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiEditorRoute = ApiEditorRouteImport.update({
+  id: '/api/editor',
+  path: '/api/editor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
+  id: '/articles/$slug',
+  path: '/articles/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CountriesIndexRoute = CountriesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -226,6 +245,11 @@ const ScientistsSlugRoute = ScientistsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ScientistsRoute,
 } as any)
+const ApiCoversSlugRoute = ApiCoversSlugRouteImport.update({
+  id: '/api/covers/$slug',
+  path: '/api/covers/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -236,6 +260,7 @@ export interface FileRoutesByFullPath {
   '/battles': typeof BattlesRoute
   '/contact': typeof ContactRoute
   '/countries': typeof CountriesRouteWithChildren
+  '/dashboard': typeof DashboardRoute
   '/empires': typeof EmpiresRouteWithChildren
   '/first-wahi': typeof FirstWahiRoute
   '/golden-age': typeof GoldenAgeRoute
@@ -256,6 +281,8 @@ export interface FileRoutesByFullPath {
   '/timeline': typeof TimelineRoute
   '/umayyad': typeof UmayyadRoute
   '/videos': typeof VideosRoute
+  '/api/editor': typeof ApiEditorRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/countries/$slug': typeof CountriesSlugRoute
   '/empires/$slug': typeof EmpiresSlugRoute
   '/heroes/$slug': typeof HeroesSlugRoute
@@ -264,6 +291,7 @@ export interface FileRoutesByFullPath {
   '/empires/': typeof EmpiresIndexRoute
   '/heroes/': typeof HeroesIndexRoute
   '/scientists/': typeof ScientistsIndexRoute
+  '/api/covers/$slug': typeof ApiCoversSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -273,6 +301,7 @@ export interface FileRoutesByTo {
   '/assistant': typeof AssistantRoute
   '/battles': typeof BattlesRoute
   '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/first-wahi': typeof FirstWahiRoute
   '/golden-age': typeof GoldenAgeRoute
   '/hijrah': typeof HijrahRoute
@@ -290,6 +319,8 @@ export interface FileRoutesByTo {
   '/timeline': typeof TimelineRoute
   '/umayyad': typeof UmayyadRoute
   '/videos': typeof VideosRoute
+  '/api/editor': typeof ApiEditorRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/countries/$slug': typeof CountriesSlugRoute
   '/empires/$slug': typeof EmpiresSlugRoute
   '/heroes/$slug': typeof HeroesSlugRoute
@@ -298,6 +329,7 @@ export interface FileRoutesByTo {
   '/empires': typeof EmpiresIndexRoute
   '/heroes': typeof HeroesIndexRoute
   '/scientists': typeof ScientistsIndexRoute
+  '/api/covers/$slug': typeof ApiCoversSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -309,6 +341,7 @@ export interface FileRoutesById {
   '/battles': typeof BattlesRoute
   '/contact': typeof ContactRoute
   '/countries': typeof CountriesRouteWithChildren
+  '/dashboard': typeof DashboardRoute
   '/empires': typeof EmpiresRouteWithChildren
   '/first-wahi': typeof FirstWahiRoute
   '/golden-age': typeof GoldenAgeRoute
@@ -329,6 +362,8 @@ export interface FileRoutesById {
   '/timeline': typeof TimelineRoute
   '/umayyad': typeof UmayyadRoute
   '/videos': typeof VideosRoute
+  '/api/editor': typeof ApiEditorRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/countries/$slug': typeof CountriesSlugRoute
   '/empires/$slug': typeof EmpiresSlugRoute
   '/heroes/$slug': typeof HeroesSlugRoute
@@ -337,6 +372,7 @@ export interface FileRoutesById {
   '/empires/': typeof EmpiresIndexRoute
   '/heroes/': typeof HeroesIndexRoute
   '/scientists/': typeof ScientistsIndexRoute
+  '/api/covers/$slug': typeof ApiCoversSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -349,6 +385,7 @@ export interface FileRouteTypes {
     | '/battles'
     | '/contact'
     | '/countries'
+    | '/dashboard'
     | '/empires'
     | '/first-wahi'
     | '/golden-age'
@@ -369,6 +406,8 @@ export interface FileRouteTypes {
     | '/timeline'
     | '/umayyad'
     | '/videos'
+    | '/api/editor'
+    | '/articles/$slug'
     | '/countries/$slug'
     | '/empires/$slug'
     | '/heroes/$slug'
@@ -377,6 +416,7 @@ export interface FileRouteTypes {
     | '/empires/'
     | '/heroes/'
     | '/scientists/'
+    | '/api/covers/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -386,6 +426,7 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/battles'
     | '/contact'
+    | '/dashboard'
     | '/first-wahi'
     | '/golden-age'
     | '/hijrah'
@@ -403,6 +444,8 @@ export interface FileRouteTypes {
     | '/timeline'
     | '/umayyad'
     | '/videos'
+    | '/api/editor'
+    | '/articles/$slug'
     | '/countries/$slug'
     | '/empires/$slug'
     | '/heroes/$slug'
@@ -411,6 +454,7 @@ export interface FileRouteTypes {
     | '/empires'
     | '/heroes'
     | '/scientists'
+    | '/api/covers/$slug'
   id:
     | '__root__'
     | '/'
@@ -421,6 +465,7 @@ export interface FileRouteTypes {
     | '/battles'
     | '/contact'
     | '/countries'
+    | '/dashboard'
     | '/empires'
     | '/first-wahi'
     | '/golden-age'
@@ -441,6 +486,8 @@ export interface FileRouteTypes {
     | '/timeline'
     | '/umayyad'
     | '/videos'
+    | '/api/editor'
+    | '/articles/$slug'
     | '/countries/$slug'
     | '/empires/$slug'
     | '/heroes/$slug'
@@ -449,6 +496,7 @@ export interface FileRouteTypes {
     | '/empires/'
     | '/heroes/'
     | '/scientists/'
+    | '/api/covers/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -460,6 +508,7 @@ export interface RootRouteChildren {
   BattlesRoute: typeof BattlesRoute
   ContactRoute: typeof ContactRoute
   CountriesRoute: typeof CountriesRouteWithChildren
+  DashboardRoute: typeof DashboardRoute
   EmpiresRoute: typeof EmpiresRouteWithChildren
   FirstWahiRoute: typeof FirstWahiRoute
   GoldenAgeRoute: typeof GoldenAgeRoute
@@ -480,6 +529,9 @@ export interface RootRouteChildren {
   TimelineRoute: typeof TimelineRoute
   UmayyadRoute: typeof UmayyadRoute
   VideosRoute: typeof VideosRoute
+  ApiEditorRoute: typeof ApiEditorRoute
+  ArticlesSlugRoute: typeof ArticlesSlugRoute
+  ApiCoversSlugRoute: typeof ApiCoversSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -538,6 +590,13 @@ declare module '@tanstack/react-router' {
       path: '/countries'
       fullPath: '/countries'
       preLoaderRoute: typeof CountriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/empires': {
@@ -680,6 +739,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/editor': {
+      id: '/api/editor'
+      path: '/api/editor'
+      fullPath: '/api/editor'
+      preLoaderRoute: typeof ApiEditorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/$slug': {
+      id: '/articles/$slug'
+      path: '/articles/$slug'
+      fullPath: '/articles/$slug'
+      preLoaderRoute: typeof ArticlesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/countries/': {
       id: '/countries/'
       path: '/'
@@ -735,6 +808,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/scientists/$slug'
       preLoaderRoute: typeof ScientistsSlugRouteImport
       parentRoute: typeof ScientistsRoute
+    }
+    '/api/covers/$slug': {
+      id: '/api/covers/$slug'
+      path: '/api/covers/$slug'
+      fullPath: '/api/covers/$slug'
+      preLoaderRoute: typeof ApiCoversSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -802,6 +882,7 @@ const rootRouteChildren: RootRouteChildren = {
   BattlesRoute: BattlesRoute,
   ContactRoute: ContactRoute,
   CountriesRoute: CountriesRouteWithChildren,
+  DashboardRoute: DashboardRoute,
   EmpiresRoute: EmpiresRouteWithChildren,
   FirstWahiRoute: FirstWahiRoute,
   GoldenAgeRoute: GoldenAgeRoute,
@@ -822,6 +903,9 @@ const rootRouteChildren: RootRouteChildren = {
   TimelineRoute: TimelineRoute,
   UmayyadRoute: UmayyadRoute,
   VideosRoute: VideosRoute,
+  ApiEditorRoute: ApiEditorRoute,
+  ArticlesSlugRoute: ArticlesSlugRoute,
+  ApiCoversSlugRoute: ApiCoversSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

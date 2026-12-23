@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles, Mail, Send, Play, Share2 } from "lucide-react";
+import { Sparkles, Mail } from "lucide-react";
 
-const COLS: { title: string; links: { label: string; to: string }[] }[] = [
+const COLS: { title: string; links: { label: string; to?: string }[] }[] = [
   {
     title: "Explore",
     links: [
@@ -20,7 +20,7 @@ const COLS: { title: string; links: { label: string; to: string }[] }[] = [
       { label: "Videos", to: "/videos" },
       { label: "Library", to: "/library" },
       { label: "AI Assistant", to: "/assistant" },
-      { label: "Daily History (Coming soon)", to: "" },
+      { label: "Daily History (Coming soon)" },
     ],
   },
   {
@@ -29,9 +29,10 @@ const COLS: { title: string; links: { label: string; to: string }[] }[] = [
       { label: "About Islam", to: "/about" },
       { label: "Scholars", to: "/scholars" },
       { label: "Contact", to: "/contact" },
+      { label: "Editor dashboard", to: "/dashboard" },
       { label: "Privacy", to: "/privacy" },
       { label: "Terms", to: "/terms" },
-      { label: "Donate (Future)", to: "/" },
+      { label: "Donate (Future)" },
     ],
   },
 ];
@@ -51,16 +52,13 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm text-muted-foreground leading-relaxed">
-              An interactive, source-referenced platform for learning the complete
-              history of Islam — from Arabia before the Prophet Muhammad ﷺ to the modern era.
+              An interactive, source-referenced platform for learning the complete history of Islam
+              — from Arabia before the Prophet Muhammad ﷺ to the modern era.
             </p>
-            <form className="mt-6 flex max-w-sm items-center gap-2 rounded-full border border-border bg-background p-1.5">
-              <Mail className="ml-2 h-4 w-4 text-muted-foreground" />
-              <input placeholder="Your email" className="flex-1 bg-transparent px-1 py-1.5 text-sm focus:outline-none min-w-0" />
-              <button className="rounded-full bg-emerald-gradient px-4 py-1.5 text-xs font-semibold text-primary-foreground">
-                Subscribe
-              </button>
-            </form>
+            <p className="mt-6 flex max-w-sm items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm text-muted-foreground">
+              <Mail aria-hidden="true" className="h-4 w-4" />
+              Newsletter coming soon
+            </p>
           </div>
 
           {COLS.map((col) => (
@@ -71,9 +69,16 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link to={l.to} className="text-sm text-muted-foreground hover:text-gold transition-colors">
-                      {l.label}
-                    </Link>
+                    {l.to ? (
+                      <Link
+                        to={l.to}
+                        className="text-sm text-muted-foreground hover:text-gold transition-colors"
+                      >
+                        {l.label}
+                      </Link>
+                    ) : (
+                      <span className="text-sm text-muted-foreground">{l.label}</span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -83,14 +88,15 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col-reverse items-center justify-between gap-4 border-t border-border pt-6 sm:flex-row">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Tarikh-ul-Islam. Built for the ummah, with references.
+            © {new Date().getUTCFullYear()} Tarikh-ul-Islam. Built for the ummah, with references.
           </p>
           <div className="flex items-center gap-3">
-            {[Send, Play, Share2].map((Icon, i) => (
-              <a key={i} href="#" aria-label="Social link" className="grid h-9 w-9 place-items-center rounded-full border border-border text-muted-foreground hover:text-gold hover:border-gold transition-colors">
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
+            <a
+              href="https://github.com/junaidahmadsiddiqui/tarikh-islam"
+              className="text-sm text-muted-foreground hover:text-gold"
+            >
+              Source code
+            </a>
           </div>
         </div>
       </div>

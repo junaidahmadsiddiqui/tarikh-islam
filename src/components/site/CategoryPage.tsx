@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { PageLayout } from "./PageLayout";
-import { CATEGORIES, type Category } from "@/content/people";
+import { CATEGORIES, type Category, type Entry } from "@/content/people";
 
 export function CategoryIndex({ id }: { id: Category["id"] }) {
   const c = CATEGORIES[id];
@@ -33,13 +33,9 @@ export function CategoryIndex({ id }: { id: Category["id"] }) {
                   {e.era}
                 </span>
               </div>
-              <h3 className="mt-5 font-display text-xl font-bold text-foreground">
-                {e.name}
-              </h3>
+              <h3 className="mt-5 font-display text-xl font-bold text-foreground">{e.name}</h3>
               <p className="mt-1 text-sm text-gold/90">{e.subtitle}</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {e.summary}
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{e.summary}</p>
               <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-gold transition-colors">
                 Read profile
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -52,22 +48,23 @@ export function CategoryIndex({ id }: { id: Category["id"] }) {
   );
 }
 
-export function CategoryDetail({ id, slug }: { id: Category["id"]; slug: string }) {
+export function CategoryNotFound({ id }: { id: Category["id"] }) {
   const c = CATEGORIES[id];
-  const entry = c.entries.find((e) => e.slug === slug);
-  if (!entry) {
-    return (
-      <PageLayout
-        crumbs={[{ label: c.navLabel, to: c.path }, { label: "Not found" }]}
-        title="Not found"
-        subtitle="This profile doesn't exist yet."
-      >
-        <Link to={c.path} className="text-primary hover:text-gold">
-          ← Back to {c.navLabel}
-        </Link>
-      </PageLayout>
-    );
-  }
+  return (
+    <PageLayout
+      crumbs={[{ label: c.navLabel, to: c.path }, { label: "Not found" }]}
+      title="Not found"
+      subtitle="This profile doesn't exist yet."
+    >
+      <Link to={c.path} className="text-primary hover:text-gold">
+        ← Back to {c.navLabel}
+      </Link>
+    </PageLayout>
+  );
+}
+
+export function CategoryDetail({ id, entry }: { id: Category["id"]; entry: Entry }) {
+  const c = CATEGORIES[id];
   return (
     <PageLayout
       crumbs={[{ label: c.navLabel, to: c.path }, { label: entry.name }]}

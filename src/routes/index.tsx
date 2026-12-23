@@ -14,7 +14,11 @@ export const Route = createFileRoute("/")({
           "An interactive, source-referenced platform for learning Islamic history: Seerah, Khulafa Rashidin, empires, heroes, sciences, and more.",
       },
       { property: "og:title", content: "Tarikh-ul-Islam — Explore the Legacy of Islam" },
-      { property: "og:description", content: "An interactive, source-referenced platform for learning Islamic history: Seerah, Khulafa Rashidin, empires, heroes, sciences, and more." },
+      {
+        property: "og:description",
+        content:
+          "An interactive, source-referenced platform for learning Islamic history: Seerah, Khulafa Rashidin, empires, heroes, sciences, and more.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

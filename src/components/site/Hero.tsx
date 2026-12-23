@@ -3,13 +3,18 @@ import { motion } from "framer-motion";
 import { ArrowRight, Play, Search, Sparkles } from "lucide-react";
 import heroImg from "@/assets/hero-islamic.jpg";
 
+// Derive the same positions when the server and browser load this module.
+function starValue(index: number, property: number) {
+  const value = Math.sin(index * 12.9898 + property * 78.233) * 43758.5453;
+  return Math.round((value - Math.floor(value)) * 100) / 100;
+}
 
 const STARS = Array.from({ length: 40 }, (_, i) => ({
   id: i,
-  top: Math.random() * 100,
-  left: Math.random() * 100,
-  size: Math.random() * 2 + 1,
-  delay: Math.random() * 3,
+  top: starValue(i, 1) * 100,
+  left: starValue(i, 2) * 100,
+  size: starValue(i, 3) * 2 + 1,
+  delay: starValue(i, 4) * 3,
 }));
 
 export function Hero() {
@@ -76,20 +81,21 @@ export function Hero() {
           </motion.div>
 
           <h1 className="mt-6 font-display text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] text-foreground">
-            Explore{" "}
-            <span className="text-gradient-gold">the Lagacy</span>
+            Explore <span className="text-gradient-gold">the Legacy</span>
             <br />
             of Islam
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Journey through the earliest Prophets and the Seerah
-            of Prophet Muhammad ﷺ to the Khulafa al-Rashidin, great civilizations and
-            empires, scholars, scientists and the modern era — through authentic historical narratives, timelines, and maps.
+            Discover the history of Islam — from the earliest Prophets to the modern era, rooted in
+            authentic sources.
           </p>
 
           {/* Search */}
-          <motion.div
+          <motion.form
+            action="/search"
+            method="get"
+            role="search"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
@@ -97,14 +103,20 @@ export function Hero() {
           >
             <Search className="ml-3 h-4 w-4 text-muted-foreground shrink-0" />
             <input
-              type="text"
+              type="search"
+              name="q"
+              aria-label="Search Islamic history"
+              maxLength={100}
               placeholder="Search Badr, Hijrah, Al-Andalus, Ibn Sina…"
-              className="flex-1 bg-transparent px-2 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none min-w-0"
+              className="min-w-0 flex-1 rounded-full bg-transparent px-2 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-gold"
             />
-            <button className="shrink-0 rounded-full bg-emerald-gradient px-4 py-2 text-sm font-semibold text-primary-foreground">
+            <button
+              type="submit"
+              className="shrink-0 rounded-full bg-emerald-gradient px-4 py-2 text-sm font-semibold text-primary-foreground"
+            >
               Search
             </button>
-          </motion.div>
+          </motion.form>
 
           {/* CTAs */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -122,7 +134,6 @@ export function Hero() {
               <Play className="h-4 w-4 text-gold" />
               Watch Documentaries
             </Link>
-
           </div>
 
           {/* Stats */}
